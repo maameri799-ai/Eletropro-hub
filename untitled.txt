@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroPro Hub</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:white}
+header{background:#020617;padding:15px;text-align:center;font-size:24px}
+nav{display:flex;justify-content:center;gap:10px;background:#020617;padding:10px;flex-wrap:wrap}
+nav button{background:#22c55e;color:white;border:none;padding:8px 12px;border-radius:5px}
+.container{padding:20px}
+.card{background:#1e293b;padding:15px;margin:10px;border-radius:10px}
+input,button{padding:10px;margin:5px;border:none;border-radius:5px}
+button{background:#22c55e;color:white}
+.hidden{display:none}
+.lang-btn{background:#3b82f6}
+</style>
+</head>
+<body>
+<header>⚡ ElectroPro Hub ⚡</header>
+
+<nav>
+<button onclick="showSection('calc')">Calculators</button>
+<button onclick="showSection('knowledge')">Knowledge</button>
+<button onclick="showSection('datasheet')">Datasheet</button>
+<button class="lang-btn" onclick="setLang('en')">EN</button>
+<button class="lang-btn" onclick="setLang('hi')">HI</button>
+<button class="lang-btn" onclick="setLang('pa')">PA</button>
+</nav>
+
+<div class="container">
+
+<div id="calc">
+<div class="card">
+<h3 id="ohmTitle">Ohm's Law</h3>
+<input type="number" id="voltage" placeholder="Voltage (V)">
+<input type="number" id="current" placeholder="Current (I)">
+<button onclick="calcResistance()">Calculate</button>
+<p id="result"></p>
+</div>
+</div>
+
+<div id="knowledge" class="hidden">
+<div class="card">
+<h3 id="knowledgeTitle">Basic Knowledge</h3>
+<p id="resistorText">Resistor controls current</p>
+<p id="capacitorText">Capacitor stores energy</p>
+<p id="diodeText">Diode allows one direction current</p>
+<p id="icText">IC is a chip with multiple components</p>
+</div>
+</div>
+
+<div id="datasheet" class="hidden">
+<div class="card">
+<h3>IC Datasheet Finder</h3>
+<input type="text" id="icInput" placeholder="Enter IC number">
+<button onclick="searchIC()">Search</button>
+<p id="icResult"></p>
+</div>
+</div>
+
+</div>
+
+<script>
+let lang='en';
+
+function setLang(l){
+lang=l;
+updateLang();
+}
+
+function updateLang(){
+if(lang==='hi'){
+document.getElementById('ohmTitle').innerText='ओम का नियम';
+document.getElementById('knowledgeTitle').innerText='बेसिक जानकारी';
+document.getElementById('resistorText').innerText='रेजिस्टर करंट कंट्रोल करता है';
+document.getElementById('capacitorText').innerText='कैपेसिटर ऊर्जा स्टोर करता है';
+document.getElementById('diodeText').innerText='डायोड एक दिशा में करंट देता है';
+document.getElementById('icText').innerText='IC एक चिप है';
+}
+else if(lang==='pa'){
+document.getElementById('ohmTitle').innerText='ਓਹਮ ਦਾ ਕਾਨੂੰਨ';
+document.getElementById('knowledgeTitle').innerText='ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ';
+document.getElementById('resistorText').innerText='ਰੇਜ਼ਿਸਟਰ ਕਰੰਟ ਨੂੰ ਕਾਬੂ ਕਰਦਾ ਹੈ';
+document.getElementById('capacitorText').innerText='ਕੈਪੇਸਿਟਰ ਊਰਜਾ ਸਟੋਰ ਕਰਦਾ ਹੈ';
+document.getElementById('diodeText').innerText='ਡਾਇਓਡ ਇਕ ਦਿਸ਼ਾ ਵਿੱਚ ਕਰੰਟ ਦਿੰਦਾ ਹੈ';
+document.getElementById('icText').innerText='IC ਇੱਕ ਚਿਪ ਹੈ';
+}
+else{
+document.getElementById('ohmTitle').innerText="Ohm's Law";
+document.getElementById('knowledgeTitle').innerText='Basic Knowledge';
+document.getElementById('resistorText').innerText='Resistor controls current';
+document.getElementById('capacitorText').innerText='Capacitor stores energy';
+document.getElementById('diodeText').innerText='Diode allows one direction current';
+document.getElementById('icText').innerText='IC is a chip with multiple components';
+}
+}
+
+function showSection(id){
+document.getElementById('calc').classList.add('hidden');
+document.getElementById('knowledge').classList.add('hidden');
+document.getElementById('datasheet').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
+}
+
+function calcResistance(){
+let v=document.getElementById('voltage').value;
+let i=document.getElementById('current').value;
+if(v && i){
+let r=v/i;
+document.getElementById('result').innerText="R = "+r.toFixed(2)+" Ohm";
+}else{
+document.getElementById('result').innerText="Enter values";
+}
+}
+
+function searchIC(){
+let ic=document.getElementById('icInput').value;
+if(ic){
+let url="https://www.google.com/search?q="+ic+" datasheet";
+document.getElementById('icResult').innerHTML='<a href="'+url+'" target="_blank">Open Datasheet</a>';
+}
+}
+</script>
+
+</body>
+</html>
